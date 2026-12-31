@@ -54,6 +54,49 @@ html,body{max-width:100%;overflow-x:hidden}
   .service-row{gap:8px}
 }
 
+
+/* Módulos de estoque e financeiro */
+.module-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.module-stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;min-width:0}
+.module-stat small{display:block;color:var(--muted);font-size:11px}
+.module-stat strong{display:block;font:800 22px Manrope;margin-top:5px;overflow-wrap:anywhere}
+.module-columns{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.module-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}
+.module-form-grid .field{min-width:0}
+.module-form-grid .field.full{grid-column:1/-1}
+.inventory-product{border:1px solid var(--line);background:#0c1720;border-radius:13px;padding:15px;margin:10px 0}
+.inventory-product-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.inventory-product-head strong{font-size:14px}
+.inventory-product-meta{font-size:11px;color:var(--muted);margin-top:3px}
+.stock-state{display:inline-flex;padding:4px 9px;border-radius:999px;font-size:10px;font-weight:800;white-space:nowrap}
+.stock-ok{color:#8ce4bd;background:#42d49b18}
+.stock-low{color:#f4d58c;background:#f4c96a18}
+.stock-out{color:#ffaaaa;background:#f2767618}
+.inventory-edit-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.inventory-edit-grid label{display:grid;gap:5px;font-size:10px;color:var(--muted);min-width:0}
+.inventory-edit-grid input{min-width:0;width:100%;background:#09131c;border:1px solid var(--line);border-radius:8px;color:white;padding:8px;font-size:12px}
+.inventory-product-actions{display:flex;justify-content:flex-end;margin-top:10px}
+.inventory-product-actions .btn{padding:8px 12px;font-size:11px}
+.movement-item,.finance-entry{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.movement-item:last-child,.finance-entry:last-child{border-bottom:0}
+.movement-item strong,.finance-entry strong{font-size:12px}
+.movement-item small,.finance-entry small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.movement-amount,.finance-amount{font-weight:800;font-size:12px;text-align:right;white-space:nowrap}
+.finance-income{color:var(--green)}
+.finance-expense{color:var(--red)}
+.cashflow-row{display:grid;grid-template-columns:100px 1fr 150px;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.cashflow-date{font-size:11px;font-weight:700}
+.cashflow-bars{display:grid;gap:5px}
+.cashflow-track{height:7px;border-radius:99px;background:#ffffff0d;overflow:hidden}
+.cashflow-bar{height:100%;border-radius:99px;min-width:2px}
+.cashflow-values{font-size:10px;text-align:right;color:var(--muted);display:grid;gap:3px}
+.finance-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.finance-toolbar input{background:#09131c;border:1px solid var(--line);color:white;padding:9px;border-radius:9px}
+.module-section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.module-section-title h2{margin:0}
+@media(max-width:850px){.module-grid{grid-template-columns:1fr 1fr}.inventory-edit-grid{grid-template-columns:1fr 1fr}.cashflow-row{grid-template-columns:80px 1fr 125px}}
+@media(max-width:600px){.module-columns{grid-template-columns:1fr}.module-form-grid{grid-template-columns:1fr}.module-form-grid .field.full{grid-column:auto}.inventory-edit-grid{grid-template-columns:1fr 1fr}.module-stat strong{font-size:19px}.cashflow-row{grid-template-columns:1fr;gap:6px}.cashflow-values{text-align:left;display:flex;gap:12px;flex-wrap:wrap}.finance-toolbar{width:100%}.finance-toolbar input{flex:1;min-width:0}}
+
 </style>
 </head>
 <body>
@@ -66,7 +109,7 @@ html,body{max-width:100%;overflow-x:hidden}
 </section>
 <section id="appView" class="hidden">
  <div class="header"><div><div class="muted" style="font-size:11px;letter-spacing:.12em">CENTRO DE CONTROL</div><h1>Gestión de reservas</h1><div class="muted" id="welcome" style="font-size:12px"></div></div><button class="btn secondary" id="reloadBtn">↻ Actualizar</button></div>
- <div class="tabs"><button class="tab active" data-tab="bookings">Reservas</button><button class="tab" data-tab="settings">Agenda y servicios</button></div>
+ <div class="tabs"><button class="tab active" data-tab="bookings">Reservas</button><button class="tab" data-tab="settings">Agenda y servicios</button><button class="tab" data-tab="inventory">Estoque</button><button class="tab" data-tab="finance">Financeiro</button></div>
  <div id="bookingsTab">
   <div class="stats"><div class="stat"><small>Pendientes</small><strong id="statPending">0</strong></div><div class="stat"><small>Confirmadas</small><strong id="statConfirmed">0</strong></div><div class="stat"><small>Hoy</small><strong id="statToday">0</strong></div><div class="stat"><small>Total</small><strong id="statTotal">0</strong></div></div>
   <div class="panel"><div class="header" style="align-items:center"><h2>Solicitudes de atención</h2><div class="filters"><select id="statusFilter"><option value="all">Todos los estados</option><option value="pending">Pendientes</option><option value="confirmed">Confirmadas</option><option value="declined">Rechazadas</option><option value="cancelled">Canceladas</option><option value="expired">Expiradas</option></select></div></div><div id="bookingList"><div class="empty">Cargando reservas...</div></div></div>
@@ -84,6 +127,74 @@ html,body{max-width:100%;overflow-x:hidden}
   </div>
   <div class="actions-row"><button class="btn" id="saveSettingsBtn">Guardar configuración</button></div>
  </div>
+ <div id="inventoryTab" class="hidden">
+  <div class="header"><div><h1>Controle de estoque</h1><div class="muted" style="font-size:12px">Produtos, saldo disponível e movimentações.</div></div><button class="btn secondary" id="reloadInventoryBtn">↻ Atualizar estoque</button></div>
+  <div class="module-grid">
+   <div class="module-stat"><small>Produtos ativos</small><strong id="inventoryCount">0</strong></div>
+   <div class="module-stat"><small>Estoque baixo</small><strong id="inventoryLowCount">0</strong></div>
+   <div class="module-stat"><small>Unidades em estoque</small><strong id="inventoryUnits">0</strong></div>
+   <div class="module-stat"><small>Valor em custo</small><strong id="inventoryValue">$U 0</strong></div>
+  </div>
+  <div class="module-columns">
+   <form class="panel" id="inventoryProductForm">
+    <h2>Cadastrar produto</h2>
+    <div class="module-form-grid">
+     <div class="field full"><label for="productName">Nome do produto *</label><input id="productName" required minlength="2" maxlength="120" placeholder="Ex.: Shampoo automotivo"></div>
+     <div class="field"><label for="productSku">Código / SKU</label><input id="productSku" maxlength="50" placeholder="Ex.: SH-001"></div>
+     <div class="field"><label for="productCategory">Categoria</label><input id="productCategory" maxlength="80" value="Geral"></div>
+     <div class="field"><label for="productUnit">Unidade</label><select id="productUnit"><option value="un">Unidade</option><option value="frasco">Frasco</option><option value="litro">Litro</option><option value="ml">Mililitro</option><option value="kg">Quilograma</option><option value="g">Grama</option><option value="kit">Kit</option></select></div>
+     <div class="field"><label for="productInitialStock">Estoque inicial</label><input id="productInitialStock" type="number" min="0" step="0.01" value="0"></div>
+     <div class="field"><label for="productMinimumStock">Alerta mínimo</label><input id="productMinimumStock" type="number" min="0" step="0.01" value="0"></div>
+     <div class="field"><label for="productUnitCost">Custo unitário ($U)</label><input id="productUnitCost" type="number" min="0" step="0.01" value="0"></div>
+     <div class="field"><label for="productUnitPrice">Preço de venda ($U)</label><input id="productUnitPrice" type="number" min="0" step="0.01" value="0"></div>
+    </div>
+    <button class="btn" id="createProductBtn" type="submit" style="width:100%">Cadastrar produto</button>
+    <p class="muted" style="font-size:10px;margin:10px 0 0">O estoque inicial fica registrado no histórico como saldo de abertura.</p>
+   </form>
+   <form class="panel" id="inventoryMovementForm">
+    <h2>Movimentar estoque</h2>
+    <div class="field"><label for="movementProduct">Produto *</label><select id="movementProduct" required><option value="">Cadastre ou selecione um produto</option></select></div>
+    <div class="field"><label for="movementType">Tipo de movimentação *</label><select id="movementType"><option value="purchase">Entrada de compra</option><option value="sale">Saída por venda</option><option value="use">Uso interno / consumo</option><option value="correction_in">Ajuste positivo</option><option value="correction_out">Ajuste negativo</option></select></div>
+    <div class="module-form-grid">
+     <div class="field"><label for="movementQuantity">Quantidade *</label><input id="movementQuantity" type="number" min="0.01" step="0.01" required></div>
+     <div class="field"><label for="movementUnitCost">Custo unitário ($U)</label><input id="movementUnitCost" type="number" min="0" step="0.01" placeholder="Usar custo atual"></div>
+     <div class="field full"><label for="movementReference">Referência / nota fiscal</label><input id="movementReference" maxlength="100" placeholder="Opcional"></div>
+     <div class="field full"><label for="movementNotes">Observações</label><input id="movementNotes" maxlength="500" placeholder="Detalhes da movimentação"></div>
+    </div>
+    <button class="btn" id="movementBtn" type="submit" style="width:100%">Registrar movimentação</button>
+    <p class="muted" style="font-size:10px;margin:10px 0 0">Entradas e saídas atualizam o saldo e geram histórico. Despesas pagas devem ser lançadas também no Financeiro.</p>
+   </form>
+  </div>
+  <div class="panel"><div class="module-section-title"><h2>Produtos cadastrados</h2><span class="muted" id="inventoryProductHint" style="font-size:10px"></span></div><div id="inventoryProductsList"><div class="empty">Carregando produtos...</div></div></div>
+  <div class="panel"><h2>Histórico de movimentações</h2><div id="inventoryMovementsList"><div class="empty">Carregando movimentações...</div></div></div>
+ </div>
+ <div id="financeTab" class="hidden">
+  <div class="header"><div><h1>Financeiro</h1><div class="muted" style="font-size:12px">Fluxo de caixa, entradas, despesas e faturamento.</div></div><div class="finance-toolbar"><label for="financeMonth" class="muted" style="font-size:11px">Período</label><input type="month" id="financeMonth"><button class="btn secondary" id="reloadFinanceBtn">↻ Atualizar</button></div></div>
+  <div class="module-grid">
+   <div class="module-stat"><small>Faturamento / entradas</small><strong id="financeIncome">$U 0</strong></div>
+   <div class="module-stat"><small>Despesas</small><strong id="financeExpense">$U 0</strong></div>
+   <div class="module-stat"><small>Saldo do período</small><strong id="financeBalance">$U 0</strong></div>
+   <div class="module-stat"><small>Lançamentos</small><strong id="financeCount">0</strong></div>
+  </div>
+  <div class="module-columns">
+   <form class="panel" id="financeEntryForm">
+    <h2>Registrar entrada ou despesa</h2>
+    <div class="module-form-grid">
+     <div class="field"><label for="entryType">Tipo *</label><select id="entryType"><option value="income">Entrada / receita</option><option value="expense">Despesa / saída</option></select></div>
+     <div class="field"><label for="entryCategory">Categoria *</label><input id="entryCategory" required maxlength="80" placeholder="Ex.: Serviços, produtos, aluguel"></div>
+     <div class="field full"><label for="entryDescription">Descrição *</label><input id="entryDescription" required minlength="2" maxlength="180" placeholder="Descreva o lançamento"></div>
+     <div class="field"><label for="entryAmount">Valor ($U) *</label><input id="entryAmount" type="number" min="0.01" step="0.01" required></div>
+     <div class="field"><label for="entryDate">Data *</label><input id="entryDate" type="date" required></div>
+     <div class="field"><label for="entryPaymentMethod">Forma de pagamento</label><select id="entryPaymentMethod"><option>Efectivo</option><option>Transferencia bancaria</option><option>Tarjeta</option><option>Mercado Pago</option><option>Otro</option></select></div>
+     <div class="field"><label for="entryReference">Referência</label><input id="entryReference" maxlength="100" placeholder="Opcional"></div>
+    </div>
+    <button class="btn" id="saveFinanceEntryBtn" type="submit" style="width:100%">Salvar lançamento</button>
+    <p class="muted" style="font-size:10px;margin:10px 0 0">Registre somente valores efetivamente recebidos ou pagos. Reservas existentes não são convertidas automaticamente em receita.</p>
+   </form>
+   <div class="panel"><h2>Fluxo de caixa diário</h2><p class="muted" style="font-size:10px;margin-top:-8px">Entradas e saídas agrupadas por data no período selecionado.</p><div id="cashflowList"><div class="empty">Sem movimentações no período.</div></div></div>
+  </div>
+  <div class="panel"><h2>Livro de caixa</h2><div id="financeEntriesList"><div class="empty">Carregando lançamentos...</div></div></div>
+ </div>
  <div class="alert" id="appAlert"></div>
 </section>
 <div class="footer-note">X DRIVE DETAIL · UNA EMPRESA DEL GRUPO X</div>
@@ -93,18 +204,18 @@ const SUPABASE_URL="https://ecuvbefhehflxxnlnltq.supabase.co";
 const PUBLIC_KEY="sb_publishable_pKDeipmkUrM2AXTSqbIg_A_5yBbpR2B";
 const ADMIN_API=SUPABASE_URL+"/functions/v1/admin-api";
 const $=id=>document.getElementById(id);
-let session=null,bookings=[],settings=null;
+let session=null,bookings=[],settings=null,inventoryProducts=[],inventoryMovements=[],financeEntries=[];
 const weekdays=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
 function alertBox(id,message,type="error"){const el=$(id);el.textContent=message;el.className="alert show "+type;}
 function clearAlert(id){const el=$(id);el.textContent="";el.className="alert";}
 async function authFetch(path,options={}){const response=await fetch(path,{...options,headers:{apikey:PUBLIC_KEY,Authorization:"Bearer "+session.access_token,"Content-Type":"application/json",...(options.headers||{})}});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||data.msg||"No se pudo completar la operación.");return data;}
 async function login(email,password){const response=await fetch(SUPABASE_URL+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:PUBLIC_KEY,"Content-Type":"application/json"},body:JSON.stringify({email,password})});const data=await response.json();if(!response.ok)throw new Error(data.msg||data.message||"No se pudo iniciar sesión.");session=data;sessionStorage.setItem("xdrive_admin_session",JSON.stringify(data));await openApp();}
 function logout(){session=null;sessionStorage.removeItem("xdrive_admin_session");$("appView").classList.add("hidden");$("loginView").classList.remove("hidden");$("logoutBtn").classList.add("hidden");}
-async function openApp(){try{const result=await authFetch(ADMIN_API+"?action=dashboard");$("loginView").classList.add("hidden");$("appView").classList.remove("hidden");$("logoutBtn").classList.remove("hidden");$("welcome").textContent=result.user?.email||"";await loadBookings();await loadSettings();}catch(e){logout();alertBox("loginAlert",e.message);throw e;}}
+async function openApp(){try{const result=await authFetch(ADMIN_API+"?action=dashboard");$("loginView").classList.add("hidden");$("appView").classList.remove("hidden");$("logoutBtn").classList.remove("hidden");$("welcome").textContent=result.user?.email||"";await loadBookings();await loadSettings();await Promise.all([loadInventory().catch(e=>alertBox("appAlert","Estoque: "+e.message)),loadFinance().catch(e=>alertBox("appAlert","Financeiro: "+e.message))]);}catch(e){logout();alertBox("loginAlert",e.message);throw e;}}
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();clearAlert("loginAlert");$("loginBtn").disabled=true;$("loginBtn").textContent="Verificando...";try{await login($("email").value.trim(),$("password").value);}catch(err){alertBox("loginAlert",err.message);}finally{$("loginBtn").disabled=false;$("loginBtn").textContent="Ingresar al panel";}});
 $("logoutBtn").addEventListener("click",logout);
-$("reloadBtn").addEventListener("click",async()=>{try{await loadBookings();await loadSettings();alertBox("appAlert","Información actualizada.","info");}catch(e){alertBox("appAlert",e.message);}});
-document.querySelectorAll("[data-tab]").forEach(tab=>tab.addEventListener("click",()=>{document.querySelectorAll("[data-tab]").forEach(t=>t.classList.toggle("active",t===tab));$("bookingsTab").classList.toggle("hidden",tab.dataset.tab!=="bookings");$("settingsTab").classList.toggle("hidden",tab.dataset.tab!=="settings");clearAlert("appAlert");}));
+$("reloadBtn").addEventListener("click",async()=>{try{await loadBookings();await loadSettings();await loadInventory();await loadFinance();alertBox("appAlert","Informações atualizadas.","info");}catch(e){alertBox("appAlert",e.message);}});
+document.querySelectorAll("[data-tab]").forEach(tab=>tab.addEventListener("click",()=>{document.querySelectorAll("[data-tab]").forEach(t=>t.classList.toggle("active",t===tab));["bookings","settings","inventory","finance"].forEach(name=>$(name+"Tab").classList.toggle("hidden",tab.dataset.tab!==name));clearAlert("appAlert");if(tab.dataset.tab==="inventory")loadInventory().catch(e=>alertBox("appAlert",e.message));if(tab.dataset.tab==="finance")loadFinance().catch(e=>alertBox("appAlert",e.message));}));
 $("statusFilter").addEventListener("change",loadBookings);
 function statusLabel(s){return ({pending:"Pendiente",confirmed:"Confirmada",declined:"Rechazada",cancelled:"Cancelada",expired:"Expirada"})[s]||s;}
 function fmtDate(iso){return new Date(iso).toLocaleString("es-UY",{timeZone:"America/Montevideo",dateStyle:"medium",timeStyle:"short"});}
@@ -174,6 +285,106 @@ $("saveSettingsBtn").addEventListener("click",async()=>{
  catch(e){alertBox("appAlert",e.message);}
  finally{btn.disabled=false;btn.textContent="Guardar configuración";}
 });
+
+function money(value){return new Intl.NumberFormat("es-UY",{style:"currency",currency:"UYU",maximumFractionDigits:2}).format(Number(value||0));}
+function localToday(){return new Intl.DateTimeFormat("en-CA",{timeZone:"America/Montevideo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());}
+function setSelectOptions(select,items,selected,labelFn){const current=selected||select.value;select.innerHTML="";const first=document.createElement("option");first.value="";first.textContent=items.length?"Seleccioná un producto":"No hay produtos cadastrados";select.append(first);items.forEach(item=>{const option=document.createElement("option");option.value=item.id;option.textContent=labelFn(item);option.selected=item.id===current;select.append(option);});}
+async function loadInventory(){
+ const data=await authFetch(ADMIN_API+"?action=inventory");
+ inventoryProducts=data.products||[];inventoryMovements=data.movements||[];
+ $("inventoryCount").textContent=inventoryProducts.filter(p=>p.active).length;
+ $("inventoryLowCount").textContent=inventoryProducts.filter(p=>p.active&&Number(p.stock_quantity)<=Number(p.minimum_stock)).length;
+ $("inventoryUnits").textContent=inventoryProducts.reduce((sum,p)=>sum+Number(p.stock_quantity||0),0).toLocaleString("es-UY",{maximumFractionDigits:2});
+ $("inventoryValue").textContent=money(inventoryProducts.reduce((sum,p)=>sum+Number(p.stock_quantity||0)*Number(p.unit_cost||0),0));
+ $("inventoryProductHint").textContent=inventoryProducts.length+" produto(s)";
+ setSelectOptions($("movementProduct"),inventoryProducts.filter(p=>p.active),$("movementProduct").value,p=>p.name+" · saldo "+Number(p.stock_quantity).toLocaleString("es-UY"));
+ renderInventoryProducts();renderInventoryMovements();
+}
+function renderInventoryProducts(){
+ const list=$("inventoryProductsList");list.innerHTML="";
+ if(!inventoryProducts.length){list.innerHTML='<div class="empty">Nenhum produto cadastrado ainda.</div>';return;}
+ inventoryProducts.forEach(product=>{
+  const card=document.createElement("article");card.className="inventory-product";
+  const head=document.createElement("div");head.className="inventory-product-head";
+  const title=document.createElement("div");const name=document.createElement("strong");name.textContent=product.name;const meta=document.createElement("div");meta.className="inventory-product-meta";meta.textContent=[product.sku||"Sem código",product.category,product.unit].join(" · ");title.append(name,meta);
+  const badge=document.createElement("span");const qty=Number(product.stock_quantity||0),min=Number(product.minimum_stock||0);badge.className="stock-state "+(qty<=0?"stock-out":qty<=min?"stock-low":"stock-ok");badge.textContent=qty<=0?"Sem estoque":qty<=min?"Estoque baixo":"Normal";head.append(title,badge);card.append(head);
+  const grid=document.createElement("div");grid.className="inventory-edit-grid";
+  const fields=[
+   ["Nome","name",product.name,"text"],["Código / SKU","sku",product.sku||"","text"],["Categoria","category",product.category||"Geral","text"],["Unidade","unit",product.unit||"un","text"],
+   ["Estoque atual","stock_quantity",qty,"number",true],["Alerta mínimo","minimum_stock",min,"number"],["Custo unitário","unit_cost",Number(product.unit_cost||0),"number"],["Preço de venda","unit_price",Number(product.unit_price||0),"number"]
+  ];
+  const inputs={};
+  fields.forEach(([label,key,value,type,disabled])=>{const wrap=document.createElement("label");wrap.textContent=label;const input=document.createElement("input");input.type=type;input.value=value;input.dataset.key=key;if(type==="number"){input.min="0";input.step="0.01";}if(disabled){input.disabled=true;input.title="O estoque é alterado por movimentações.";}inputs[key]=input;wrap.append(input);grid.append(wrap);});
+  card.append(grid);
+  const actions=document.createElement("div");actions.className="inventory-product-actions";const save=document.createElement("button");save.className="btn secondary";save.textContent="Salvar dados do produto";save.addEventListener("click",async()=>{
+   save.disabled=true;try{await authFetch(ADMIN_API,{method:"POST",body:JSON.stringify({action:"inventory_update_product",id:product.id,name:inputs.name.value,sku:inputs.sku.value,category:inputs.category.value,unit:inputs.unit.value,minimumStock:Number(inputs.minimum_stock.value),unitCost:Number(inputs.unit_cost.value),unitPrice:Number(inputs.unit_price.value)})});await loadInventory();alertBox("appAlert","Produto atualizado com sucesso.","info");}catch(e){alertBox("appAlert",e.message);}finally{save.disabled=false;}
+  });actions.append(save);card.append(actions);list.append(card);
+ });
+}
+function movementLabel(type){return ({initial:"Saldo inicial",purchase:"Entrada de compra",sale:"Saída por venda",use:"Uso interno",correction_in:"Ajuste positivo",correction_out:"Ajuste negativo"})[type]||type;}
+function renderInventoryMovements(){
+ const list=$("inventoryMovementsList");list.innerHTML="";
+ if(!inventoryMovements.length){list.innerHTML='<div class="empty">Nenhuma movimentação registrada.</div>';return;}
+ inventoryMovements.forEach(m=>{
+  const row=document.createElement("div");row.className="movement-item";const left=document.createElement("div");const title=document.createElement("strong");title.textContent=(m.product?.name||"Produto")+" · "+movementLabel(m.movement_type);const small=document.createElement("small");small.textContent=fmtDate(m.created_at)+(m.notes?" · "+m.notes:"")+(m.reference?" · Ref.: "+m.reference:"");left.append(title,small);const right=document.createElement("div");right.className="movement-amount";const positive=["initial","purchase","correction_in"].includes(m.movement_type);right.textContent=(positive?"+":"−")+Number(m.quantity).toLocaleString("es-UY")+" "+(m.product?.unit||"");const state=document.createElement("small");state.textContent="Saldo: "+Number(m.stock_before).toLocaleString("es-UY")+" → "+Number(m.stock_after).toLocaleString("es-UY");right.append(state);row.append(left,right);list.append(row);
+ });
+}
+$("inventoryProductForm").addEventListener("submit",async event=>{
+ event.preventDefault();const btn=$("createProductBtn");btn.disabled=true;btn.textContent="Cadastrando...";
+ try{
+  await authFetch(ADMIN_API,{method:"POST",body:JSON.stringify({action:"inventory_create_product",name:$("productName").value,sku:$("productSku").value,category:$("productCategory").value,unit:$("productUnit").value,initialStock:Number($("productInitialStock").value||0),minimumStock:Number($("productMinimumStock").value||0),unitCost:Number($("productUnitCost").value||0),unitPrice:Number($("productUnitPrice").value||0)})});
+  $("inventoryProductForm").reset();$("productCategory").value="Geral";$("productUnit").value="un";$("productInitialStock").value="0";$("productMinimumStock").value="0";$("productUnitCost").value="0";$("productUnitPrice").value="0";
+  await loadInventory();alertBox("appAlert","Produto cadastrado com sucesso.","info");
+ }catch(e){alertBox("appAlert",e.message);}finally{btn.disabled=false;btn.textContent="Cadastrar produto";}
+});
+$("inventoryMovementForm").addEventListener("submit",async event=>{
+ event.preventDefault();const btn=$("movementBtn");btn.disabled=true;btn.textContent="Registrando...";
+ try{
+  await authFetch(ADMIN_API,{method:"POST",body:JSON.stringify({action:"inventory_movement",productId:$("movementProduct").value,movementType:$("movementType").value,quantity:Number($("movementQuantity").value),unitCost:$("movementUnitCost").value===""?null:Number($("movementUnitCost").value),reference:$("movementReference").value,notes:$("movementNotes").value})});
+  $("inventoryMovementForm").reset();await loadInventory();alertBox("appAlert","Movimentação registrada e saldo atualizado.","info");
+ }catch(e){alertBox("appAlert",e.message);}finally{btn.disabled=false;btn.textContent="Registrar movimentação";}
+});
+$("reloadInventoryBtn").addEventListener("click",()=>loadInventory().then(()=>alertBox("appAlert","Estoque atualizado.","info")).catch(e=>alertBox("appAlert",e.message)));
+
+function selectedFinanceEntries(){
+ const month=$("financeMonth").value;
+ return financeEntries.filter(entry=>!month||String(entry.occurred_on).slice(0,7)===month);
+}
+async function loadFinance(){
+ const data=await authFetch(ADMIN_API+"?action=finance");financeEntries=data.entries||[];
+ if(!$("financeMonth").value){$("financeMonth").value=localToday().slice(0,7);}
+ $("entryDate").value=localToday();renderFinance();
+}
+function renderFinance(){
+ const entries=selectedFinanceEntries();
+ const income=entries.filter(e=>e.entry_type==="income").reduce((sum,e)=>sum+Number(e.amount),0);
+ const expenses=entries.filter(e=>e.entry_type==="expense").reduce((sum,e)=>sum+Number(e.amount),0);
+ $("financeIncome").textContent=money(income);$("financeExpense").textContent=money(expenses);$("financeBalance").textContent=money(income-expenses);$("financeBalance").className=income-expenses>=0?"finance-income":"finance-expense";$("financeCount").textContent=entries.length;
+ const grouped=new Map();entries.forEach(e=>{const key=e.occurred_on;const row=grouped.get(key)||{income:0,expense:0};row[e.entry_type]+=Number(e.amount);grouped.set(key,row);});
+ const days=[...grouped.entries()].sort((a,b)=>b[0].localeCompare(a[0])).slice(0,20);const maximum=Math.max(1,...days.flatMap(([,v])=>[v.income,v.expense]));
+ const flow=$("cashflowList");flow.innerHTML="";
+ if(!days.length){flow.innerHTML='<div class="empty">Sem movimentações no período selecionado.</div>';}else days.forEach(([date,values])=>{
+  const row=document.createElement("div");row.className="cashflow-row";const dt=document.createElement("div");dt.className="cashflow-date";dt.textContent=new Date(date+"T12:00:00-03:00").toLocaleDateString("es-UY",{timeZone:"America/Montevideo",day:"2-digit",month:"short"});
+  const bars=document.createElement("div");bars.className="cashflow-bars";const inc=document.createElement("div");inc.className="cashflow-track";const incBar=document.createElement("div");incBar.className="cashflow-bar finance-income";incBar.style.width=(values.income/maximum*100)+"%";incBar.style.background="var(--green)";inc.append(incBar);const exp=document.createElement("div");exp.className="cashflow-track";const expBar=document.createElement("div");expBar.className="cashflow-bar finance-expense";expBar.style.width=(values.expense/maximum*100)+"%";expBar.style.background="var(--red)";exp.append(expBar);bars.append(inc,exp);
+  const nums=document.createElement("div");nums.className="cashflow-values";const a=document.createElement("span");a.textContent="Entradas "+money(values.income);a.className="finance-income";const b=document.createElement("span");b.textContent="Saídas "+money(values.expense);b.className="finance-expense";nums.append(a,b);row.append(dt,bars,nums);flow.append(row);
+ });
+ const list=$("financeEntriesList");list.innerHTML="";
+ if(!entries.length){list.innerHTML='<div class="empty">Nenhum lançamento financeiro neste período.</div>';return;}
+ entries.forEach(e=>{
+  const row=document.createElement("div");row.className="finance-entry";const left=document.createElement("div");const title=document.createElement("strong");title.textContent=e.description;const small=document.createElement("small");small.textContent=new Date(e.occurred_on+"T12:00:00-03:00").toLocaleDateString("es-UY",{timeZone:"America/Montevideo"})+" · "+e.category+" · "+e.payment_method+(e.reference?" · Ref.: "+e.reference:"");left.append(title,small);const amount=document.createElement("div");amount.className="finance-amount "+(e.entry_type==="income"?"finance-income":"finance-expense");amount.textContent=(e.entry_type==="income"?"+":"−")+money(e.amount);const kind=document.createElement("small");kind.textContent=e.entry_type==="income"?"Entrada":"Despesa";amount.append(kind);row.append(left,amount);list.append(row);
+ });
+}
+$("financeEntryForm").addEventListener("submit",async event=>{
+ event.preventDefault();const btn=$("saveFinanceEntryBtn");btn.disabled=true;btn.textContent="Salvando...";
+ try{
+  const occurredOn=$("entryDate").value;
+  await authFetch(ADMIN_API,{method:"POST",body:JSON.stringify({action:"finance_create_entry",entryType:$("entryType").value,category:$("entryCategory").value,description:$("entryDescription").value,amount:Number($("entryAmount").value),occurredOn,paymentMethod:$("entryPaymentMethod").value,reference:$("entryReference").value})});
+  $("financeEntryForm").reset();$("entryDate").value=localToday();await loadFinance();alertBox("appAlert","Lançamento financeiro registrado.","info");
+ }catch(e){alertBox("appAlert",e.message);}finally{btn.disabled=false;btn.textContent="Salvar lançamento";}
+});
+$("financeMonth").addEventListener("change",renderFinance);
+$("reloadFinanceBtn").addEventListener("click",()=>loadFinance().then(()=>alertBox("appAlert","Financeiro atualizado.","info")).catch(e=>alertBox("appAlert",e.message)));
+
 try{const saved=sessionStorage.getItem("xdrive_admin_session");if(saved){session=JSON.parse(saved);openApp().catch(()=>{});}}catch{logout();}
 </script>
 </body></html>
