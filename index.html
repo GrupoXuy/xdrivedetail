@@ -1,119 +1,238 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#070b12"><meta name="description" content="X DRIVE DETAIL — Estética automotriz en Montevideo. Cuidamos de cada detalle."><title>X DRIVE DETAIL | Estética Automotriz</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;600;700;800;900&display=swap" rel="stylesheet"><style>
-:root{--bg:#070b12;--panel:#101824;--panel2:#151f2d;--blue:#12bfff;--blue2:#087cf0;--white:#f4f8ff;--muted:#9aaabd;--line:#26384b;--silver:#dce6f0;--max:1160px}*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}body{margin:0;background:radial-gradient(ellipse at 50% -25%,#12304a 0,transparent 52%),var(--bg);color:var(--white);font:15px/1.65 "DM Sans",sans-serif}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.wrap{width:min(var(--max),calc(100% - 42px));margin:auto}.top{height:78px;position:sticky;top:0;z-index:20;background:#070b12eF;backdrop-filter:blur(16px);border-bottom:1px solid #26384b99}.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-family:Manrope,sans-serif;font-weight:900;letter-spacing:.04em}.mark{width:44px;height:44px;border:2px solid var(--blue);border-radius:13px;display:grid;place-items:center;color:var(--blue);font-size:25px;font-weight:900;box-shadow:0 0 22px #08bfff55,inset 0 0 14px #08bfff22;transform:skew(-7deg)}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.22em}.links{display:flex;align-items:center;gap:26px;color:#c4d0dd;font-size:13px}.links a:hover{color:var(--blue)}.btn{border:0;border-radius:9px;padding:13px 19px;background:linear-gradient(110deg,var(--blue2),var(--blue));color:#00111c;font-weight:800;cursor:pointer;box-shadow:0 8px 28px #009de633;transition:transform .25s,filter .25s}.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}.btn.ghost{background:transparent;color:var(--white);border:1px solid #42617c;box-shadow:none}.hero{padding:90px 0 78px;min-height:590px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:50px}.eyebrow{color:var(--blue);font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:11px}.hero h1{font:900 clamp(43px,6vw,76px)/.99 Manrope,sans-serif;letter-spacing:-.055em;margin:17px 0 22px}.hero h1 span{color:var(--blue);text-shadow:0 0 35px #00aaff55}.lead{color:#b6c4d3;font-size:17px;max-width:540px}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.visual{position:relative;min-height:390px;display:grid;place-items:center}.ring{width:min(390px,85vw);aspect-ratio:1;border:2px solid #9db7cc;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#162b3d 0,#09111d 65%);box-shadow:0 0 0 9px #122336,0 0 50px #00aeff30,inset 0 0 50px #00aeff18}.ring:before,.ring:after{content:"";position:absolute;inset:15px;border:1px solid #168acb;border-radius:50%}.ring:after{inset:34px;border-color:#526c80}.car{font-size:130px;filter:drop-shadow(0 15px 20px #00aaff55)}.ring b{position:absolute;bottom:62px;font:900 34px Manrope;letter-spacing:.13em}.ring small{position:absolute;bottom:38px;color:var(--blue);letter-spacing:.35em;font-size:9px}.spark{position:absolute;color:var(--blue);font-size:24px;animation:float 3s ease-in-out infinite}.s1{top:30px;right:28px}.s2{bottom:35px;left:10px;animation-delay:1s}@keyframes float{50%{transform:translateY(-12px)}}section{padding:78px 0}.section-head{text-align:center;max-width:660px;margin:0 auto 38px}.section-head h2{font:800 clamp(29px,4vw,43px)/1.1 Manrope;margin:10px 0}.section-head p{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.service,.feature,.formbox{background:linear-gradient(145deg,#152131,#0d1520);border:1px solid var(--line);border-radius:16px;padding:25px;transition:transform .3s,border-color .3s,box-shadow .3s}.service:hover,.feature:hover{transform:translateY(-6px);border-color:#148ac5;box-shadow:0 15px 35px #001a2b66}.ico{width:47px;height:47px;border-radius:13px;background:#07314a;color:var(--blue);display:grid;place-items:center;font-size:22px}.service h3,.feature h3{font:800 19px Manrope;margin:18px 0 8px}.service p,.feature p{color:var(--muted);font-size:14px}.price{color:var(--blue);font-weight:800;margin-top:16px}.about{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}.about h2{font:800 40px/1.1 Manrope}.about p{color:var(--muted)}.points{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}.point{border-left:2px solid var(--blue);padding:9px 13px;background:#101a27}.booking{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:start}.formbox{padding:28px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:#b9c8d8}.field input,.field select,.field textarea{width:100%;border:1px solid #31465c;background:#080f18;color:white;border-radius:8px;padding:12px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #12bfff18}.notice{font-size:12px;color:var(--muted);margin:12px 0}.status{padding:12px;border-radius:8px;background:#102a3a;color:#bdeaff;margin-top:12px;display:none}.faq{max-width:800px;margin:auto}.faq details{border-bottom:1px solid var(--line);padding:17px 0}.faq summary{font-weight:700;cursor:pointer}.faq p{color:var(--muted)}footer{padding:35px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}body.page-enter{animation:pageIn .45s ease}@keyframes pageIn{from{opacity:.55;transform:translateY(8px)}to{opacity:1;transform:none}}.menu{display:none}@media(max-width:800px){.links{display:none}.hero,.about,.booking{grid-template-columns:1fr}.hero{padding-top:55px;gap:20px}.visual{min-height:300px}.ring{width:290px}.car{font-size:95px}.grid{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.top{height:68px}.brand{font-size:13px}.hero h1{font-size:49px}}
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e14">
+<meta name="description" content="X DRIVE DETAIL — Estética automotriz en Montevideo. Reservá tu atención online.">
+<title>X DRIVE DETAIL | Estética Automotriz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080e14;--panel:#111e29;--panel2:#172a39;--blue:#35baf4;--blue2:#80d8ff;--text:#f4f8fb;--muted:#9cabb8;--line:#b4d2e326;--max:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 "DM Sans",sans-serif}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.container{width:min(var(--max),calc(100% - 44px));margin:auto}.topbar{height:80px;border-bottom:1px solid var(--line);display:flex;align-items:center;background:#080e14ef;position:relative;z-index:5}.nav{display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border:1.5px solid var(--blue);border-radius:13px;display:grid;place-items:center;color:var(--blue);font:800 24px Manrope;box-shadow:0 0 22px #35baf422;transform:skew(-7deg)}.brand strong{display:block;font:800 15px Manrope;letter-spacing:.1em}.brand small{display:block;font-size:9px;letter-spacing:.22em;color:var(--muted)}.links{display:flex;gap:28px;color:#c3ced6;font-size:13px}.links a:hover{color:var(--blue2)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 21px;border-radius:999px;background:var(--blue);border:1px solid var(--blue);color:#06131d;font-weight:800;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px);background:#7bd6ff}.btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}.hero{min-height:625px;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(90deg,#080e14 0%,#080e14ec 36%,#080e1480 100%),url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=88") center/cover}.hero:after{content:"";position:absolute;inset:auto 0 0;height:140px;background:linear-gradient(transparent,var(--bg))}.hero-copy{position:relative;z-index:1;max-width:650px;padding:95px 0 115px}.eyebrow{color:var(--blue2);font-size:11px;font-weight:800;letter-spacing:.19em;text-transform:uppercase}.hero h1{font:800 clamp(44px,6.5vw,76px)/1.02 Manrope;letter-spacing:-.055em;margin:22px 0}.hero h1 span{color:var(--blue)}.hero p{color:#bdc9d2;font-size:17px;max-width:510px;margin-bottom:30px}.actions{display:flex;gap:12px;flex-wrap:wrap}.note{margin-top:38px;color:#c3ced6;font-size:12px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#42d49b;margin-right:9px;box-shadow:0 0 0 5px #42d49b20}
+section{padding:88px 0}.head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:34px}.head h2,.why h2,.booking h2{font:800 clamp(31px,4vw,45px)/1.12 Manrope;letter-spacing:-.045em;margin:12px 0 0}.head p{max-width:390px;color:var(--muted);font-size:14px}.services{background:linear-gradient(180deg,var(--bg),#0c151e 50%,var(--bg))}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#152432,#0d1720);padding:27px;min-height:285px;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#35baf477}.icon{width:48px;height:48px;border:1px solid #35baf43b;background:#35baf41a;color:var(--blue);border-radius:15px;display:grid;place-items:center;font-size:22px;margin-bottom:32px}.card small{font-size:10px;letter-spacing:.16em;color:var(--blue2);font-weight:800}.card h3{font:700 22px Manrope;margin:8px 0}.card p{color:var(--muted);font-size:13px}.card a{color:var(--blue2);font-size:12px;font-weight:800}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}.why-art{min-height:390px;border-radius:25px;background:linear-gradient(0deg,#081018a8,#08101822),url("https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1200&q=85") center/cover;position:relative;overflow:hidden}.why-art:after{content:"X";position:absolute;right:18px;bottom:-65px;color:#35baf42b;font:800 270px Manrope}.why p{color:var(--muted);font-size:14px}.features{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:25px}.feature{font-size:13px;color:#d7e1e8}.feature b{color:var(--blue);margin-right:8px}
+.booking{background:radial-gradient(ellipse at 50% 0%,#123148,#0a131c 55%,var(--bg))}.booking-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:45px;align-items:start}.booking-copy>p{color:var(--muted);font-size:14px}.steps{display:grid;gap:15px;margin-top:27px;color:#cbd7df;font-size:13px}.steps div{display:flex;gap:12px;align-items:center}.steps b{width:29px;height:29px;border-radius:10px;background:#35baf41a;color:var(--blue);display:grid;place-items:center}
+.form-card{background:#111e29;border:1px solid #9fc4dc2b;border-radius:24px;padding:29px;box-shadow:0 25px 80px #0005}.form-card h3{font:700 21px Manrope;margin:0 0 5px}.intro{font-size:12px;color:var(--muted);margin:0 0 21px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:grid;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:#cbd6de;font-weight:700}.field input,.field select,.field textarea{width:100%;background:#09131c;border:1px solid #ffffff20;border-radius:11px;padding:13px;color:white;outline:none;font-size:13px}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue)}.field input::placeholder,.field textarea::placeholder{color:#667784}.field select option{background:#09131c}.field select:disabled{opacity:.55}.form-note{font-size:11px;color:#91a4b2;margin:15px 0}.feedback{display:none;padding:13px;border-radius:12px;margin-top:14px;font-size:12px}.feedback.ok{display:block;background:#16a34a19;border:1px solid #16a34a66;color:#a8edbc}.feedback.err{display:block;background:#ef444419;border:1px solid #ef444466;color:#ffc2c2}.feedback.info{display:block;background:#e8ba5a12;border:1px solid #e8ba5a66;color:#f6d995}.form-card button{width:100%}.micro{text-align:center;color:#708391;font-size:10px;margin:12px 0 0}
+.faq-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}.faq-item{border:1px solid var(--line);background:#0e1923;border-radius:16px;padding:20px}.faq-item h3{font-size:14px;margin:0 0 7px}.faq-item p{font-size:12px;color:var(--muted);margin:0}.cta{padding:15px 0 85px}.cta-box{border:1px solid #35baf44d;border-radius:25px;padding:36px 40px;background:linear-gradient(110deg,#122e40,#0c1822 70%);display:flex;align-items:center;justify-content:space-between;gap:25px}.cta-box h2{font:800 clamp(25px,3vw,36px) Manrope;margin:0 0 7px}.cta-box p{margin:0;color:var(--muted);font-size:13px}footer{border-top:1px solid var(--line);padding:30px 0;color:#8999a5;font-size:11px}.footer{display:flex;justify-content:space-between;align-items:center;gap:20px}.foot-brand{display:flex;gap:10px;align-items:center}.foot-brand .mark{width:34px;height:34px;font-size:19px;border-radius:10px}.foot-brand b{color:#dfe8ee;letter-spacing:.12em}
+@media(max-width:850px){.links{display:none}.cards{grid-template-columns:1fr 1fr}.booking-wrap{grid-template-columns:1fr;gap:30px}.why{gap:35px}}
+@media(max-width:600px){.container{width:calc(100% - 30px)}.topbar{height:70px}.mark{width:37px;height:37px}.brand strong{font-size:13px}.hero{min-height:600px;background-position:58% center}.hero-copy{padding:72px 0 95px}.hero h1{font-size:47px}.hero p{font-size:15px}.actions{display:grid}.actions .btn{width:100%}section{padding:65px 0}.head{display:block}.head p{margin-top:12px}.cards{grid-template-columns:1fr}.why{grid-template-columns:1fr}.why-art{min-height:270px;order:2}.features{gap:12px}.form-card{padding:20px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.faq-list{grid-template-columns:1fr}.cta-box{padding:27px 22px;display:grid}.cta-box .btn{width:100%}.footer{align-items:flex-start;flex-direction:column}}
 
-/* Ajustes de responsividade para celulares */
-html,body{max-width:100%;overflow-x:clip}
-section[id]{scroll-margin-top:92px}
-.menu-toggle{display:none;align-items:center;justify-content:center;flex-direction:column;gap:4px;width:44px;height:44px;flex:0 0 44px;padding:0;border:1px solid var(--line);border-radius:11px;background:#101824;color:var(--white);cursor:pointer}
-.menu-toggle span{display:block;width:18px;height:2px;border-radius:2px;background:var(--blue);transition:transform .2s,opacity .2s}
-.menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(6px) rotate(45deg)}
+.brand-logo{width:46px;height:46px;object-fit:contain;display:block;flex:0 0 auto;border-radius:50%;filter:drop-shadow(0 0 12px #35baf43b)}
+.foot-brand .brand-logo{width:38px;height:38px}
+.topbar{animation:xDriveEnter .55s ease both}.hero-copy{animation:xDriveEnter .75s .08s ease both}
+@keyframes xDriveEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.65,.3,1)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+.card,.faq-item,.cta-box{transition:transform .28s ease,border-color .28s ease,background-color .28s ease}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+/* Responsividad adicional: conserva la identidad visual original. */
+html,body{max-width:100%;overflow-x:hidden}
+img{max-width:100%;height:auto}
+section[id]{scroll-margin-top:88px}
+.menu-toggle{display:none;align-items:center;justify-content:center;flex-direction:column;gap:5px;width:44px;height:44px;flex:0 0 44px;padding:0;border:1px solid var(--line);border-radius:12px;background:#111e29;color:var(--text);cursor:pointer}
+.menu-toggle span{display:block;width:19px;height:2px;border-radius:2px;background:var(--blue);transition:transform .2s ease,opacity .2s ease}
+.menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(7px) rotate(45deg)}
 .menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
-.menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-6px) rotate(-45deg)}
-.menu-toggle:focus-visible,.btn:focus-visible,.links a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-@media(max-width:800px){
-  .top{height:auto;min-height:68px;padding-top:env(safe-area-inset-top)}
-  .nav{height:auto;min-height:68px;position:relative;gap:10px;flex-wrap:nowrap}
-  .brand{min-width:0;gap:8px;font-size:13px;line-height:1.25}
-  .mark{width:40px;height:40px;flex:0 0 40px;font-size:23px}
-  .brand small{font-size:8px;letter-spacing:.15em}
-  .menu-toggle{display:inline-flex}
-  .links{display:none;position:absolute;top:100%;left:-1px;right:-1px;z-index:30;padding:10px 18px 14px;flex-direction:column;align-items:stretch;gap:0;background:#070b12f7;border:1px solid #26384b;border-top:0;border-radius:0 0 14px 14px;box-shadow:0 18px 30px #0008;backdrop-filter:blur(16px)}
-  .links.open{display:flex}
-  .links a{padding:12px 4px;border-bottom:1px solid #26384b;font-size:14px}
+.menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-7px) rotate(-45deg)}
+.menu-toggle:focus-visible,.links a:focus-visible,.btn:focus-visible{outline:2px solid var(--blue2);outline-offset:3px}
+.links .mobile-booking{display:none}
+@media(max-width:850px){
+  .nav{position:relative;gap:14px;flex-wrap:nowrap}
+  .menu-toggle{display:inline-flex;order:3}
+  .links{display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;z-index:40;flex-direction:column;gap:0;padding:8px;background:#111e29;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 42px #0008}
+  .links.is-open{display:flex}
+  .links a{padding:13px 14px;border-bottom:1px solid var(--line);font-size:14px}
   .links a:last-child{border-bottom:0}
-  .nav-cta{padding:10px 12px;font-size:12px;white-space:nowrap}
-  .hero{min-height:0;padding:48px 0 36px;gap:12px}
-  .hero h1{font-size:clamp(38px,8.5vw,49px);line-height:1.02}
-  .lead{font-size:16px}
-  .visual{min-height:270px;margin-top:8px}
-  .ring{width:min(280px,76vw)}
-  .car{font-size:88px}
-  .ring b{font-size:29px;bottom:54px}
-  .ring small{bottom:32px;font-size:8px}
+}
+@media(max-width:600px){
+  .container{width:calc(100% - 32px)}
+  .topbar{height:70px;min-height:70px;position:sticky;top:0;z-index:50;backdrop-filter:blur(14px)}
+  .nav{gap:10px}
+  .brand{min-width:0;gap:9px}
+  .brand-logo{width:42px;height:42px}
+  .brand strong{font-size:12px;letter-spacing:.08em;white-space:nowrap}
+  .brand small{font-size:8px;letter-spacing:.16em;white-space:nowrap}
+  .nav>.btn{display:none}
+  .links{top:calc(100% + 8px)}
+  .links .mobile-booking{display:flex;justify-content:center;margin:7px 4px 3px;padding:13px;border:1px solid var(--blue);border-radius:999px;background:var(--blue);color:#06131d;font-weight:800}
+  .hero{min-height:560px;min-height:min(600px,calc(100svh - 70px));background-position:58% center}
+  .hero-copy{padding:58px 0 76px}
+  .hero h1{font-size:clamp(38px,10vw,47px);line-height:1.04;margin:18px 0}
+  .hero p{font-size:15px;line-height:1.6;max-width:36rem}
+  .actions{display:grid;grid-template-columns:1fr;gap:10px}
+  .actions .btn{width:100%;min-height:48px}
+  .note{margin-top:25px;line-height:1.6;max-width:32rem}
   section{padding:62px 0}
-  .section-head{margin-bottom:30px}
-  .about{gap:24px}
-  .about h2{font-size:clamp(30px,7vw,38px)}
-  .booking{gap:24px}
-  .formbox{padding:22px}
-  .fields{gap:12px}
-  .field input,.field select,.field textarea{font-size:16px}
-  .foot{gap:14px}
+  .head{margin-bottom:26px}
+  .head p{margin-bottom:0}
+  .cards{grid-template-columns:1fr;gap:14px}
+  .card{min-height:0;padding:22px}
+  .icon{margin-bottom:22px}
+  .why{grid-template-columns:1fr;gap:22px}
+  .why-art{min-height:250px;order:0}
+  .features{grid-template-columns:1fr 1fr;gap:12px}
+  .booking-wrap{grid-template-columns:1fr;gap:24px}
+  .form-card{min-width:0;padding:20px 17px}
+  .grid{grid-template-columns:1fr;gap:12px}
+  .field.full{grid-column:auto}
+  .field input,.field select,.field textarea{font-size:16px;min-height:48px}
+  .field textarea{min-height:110px}
+  .form-card button{min-height:48px}
+  .faq-list{grid-template-columns:1fr;gap:10px}
+  .faq-item{padding:18px}
+  .cta{padding:8px 0 58px}
+  .cta-box{padding:25px 20px;display:flex;flex-direction:column;align-items:stretch;gap:18px}
+  .cta-box .btn{width:100%;min-height:48px}
+  .footer{align-items:flex-start;flex-direction:column;gap:12px}
 }
-@media(max-width:480px){
-  .wrap{width:calc(100% - 32px)}
-  .hero{padding:42px 0 28px}
-  .hero h1{font-size:clamp(35px,9.2vw,44px);letter-spacing:-.045em;margin:14px 0 17px}
-  .lead{font-size:15px;line-height:1.6}
-  .actions{margin-top:23px;flex-direction:column;gap:10px}
-  .actions>.btn{width:100%;text-align:center}
-  .visual{min-height:238px}
-  .ring{width:min(258px,72vw)}
-  .car{font-size:80px}
-  .ring b{font-size:26px;bottom:50px}
-  .ring small{bottom:29px;letter-spacing:.25em}
-  section{padding:52px 0}
-  .section-head{margin-bottom:25px}
-  .section-head h2{font-size:clamp(27px,7vw,34px)}
-  .service,.feature,.formbox{padding:19px;border-radius:14px}
-  .service h3,.feature h3{font-size:18px}
-  .points{grid-template-columns:1fr 1fr;gap:9px}
-  .point{padding:9px 10px;font-size:13px}
-  .booking{gap:20px}
-  #reservas h2{font-size:clamp(30px,8vw,36px)!important}
-  .faq details{padding:15px 0}
-  .faq summary{font-size:14px}
-  .foot{flex-direction:column;align-items:flex-start;gap:12px}
-  .btn{min-height:46px}
-  .status{overflow-wrap:anywhere}
-}
-@media(max-width:420px){
-  .nav-cta{display:none}
-  .nav{gap:8px}
-  .brand{font-size:12px}
-  .mark{width:38px;height:38px;flex-basis:38px}
-}
-@media(max-width:360px){
-  .wrap{width:calc(100% - 28px)}
-  .hero h1{font-size:35px}
-  .eyebrow{font-size:10px;letter-spacing:.17em}
-  .points{grid-template-columns:1fr}
-  .formbox{padding:16px}
+@media(max-width:380px){
+  .container{width:calc(100% - 28px)}
+  .brand-logo{width:39px;height:39px}
+  .brand strong{font-size:11px;letter-spacing:.06em}
+  .brand small{font-size:7px;letter-spacing:.13em}
+  .menu-toggle{width:41px;height:41px;flex-basis:41px}
+  .hero h1{font-size:38px}
+  .form-card{padding:18px 14px}
+  .features{grid-template-columns:1fr}
 }
 
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-</style></head><body class="page-enter">
-<header class="top"><div class="wrap nav"><a class="brand" href="#inicio"><span class="mark">X</span><span>X DRIVE DETAIL<small>ESTÉTICA AUTOMOTRIZ</small></span></a><nav class="links" id="mobileNavigation" aria-label="Navegación principal"><a href="#servicios">Servicios</a><a href="#nosotros">Nosotros</a><a href="#reservas">Reservas</a><a href="#faq">Preguntas</a></nav><button class="menu-toggle" id="navToggle" type="button" aria-controls="mobileNavigation" aria-expanded="false" aria-label="Abrir menú"><span></span><span></span><span></span></button><a class="btn nav-cta" href="#reservas">Reservar turno</a></div></header>
-<main><section class="wrap hero" id="inicio"><div><div class="eyebrow">MONTEVIDEO · URUGUAY</div><h1>Tu vehículo.<br><span>Su mejor versión.</span></h1><p class="lead">Cuidado automotriz con atención al detalle. Trabajamos para que cada vehículo luzca, se sienta y se conserve mejor.</p><div class="actions"><a class="btn" href="#reservas">Solicitar reserva ↗</a><a class="btn ghost" href="#servicios">Ver servicios</a></div></div><div class="visual"><div class="ring"><span class="spark s1">✦</span><span class="spark s2">✧</span><div class="car">🚘</div><b>X DRIVE</b><small>DETAIL · AUTOMOTRIZ</small></div></div></section>
-<section id="servicios"><div class="wrap"><div class="section-head reveal"><div class="eyebrow">NUESTROS SERVICIOS</div><h2>Detalles que hacen la diferencia</h2><p>Elegí el cuidado que tu vehículo necesita. Cada solicitud se confirma personalmente por nuestro equipo.</p></div><div class="grid" id="services"><article class="service reveal"><div class="ico">✧</div><h3>Lavado exterior</h3><p>Limpieza exterior cuidada para recuperar una apariencia fresca y prolija.</p><div class="price">Duración estimada: 60 min</div></article><article class="service reveal"><div class="ico">◈</div><h3>Limpieza interior</h3><p>Atención a superficies y detalles del habitáculo para una experiencia más agradable.</p><div class="price">Duración estimada: 90 min</div></article><article class="service reveal"><div class="ico">✦</div><h3>Estética integral</h3><p>Una atención más completa para el interior y exterior de tu vehículo.</p><div class="price">Duración estimada: 180 min</div></article></div></div></section>
-<section id="nosotros"><div class="wrap about"><div class="reveal"><div class="eyebrow">X DRIVE DETAIL</div><h2>La diferencia está en cada detalle.</h2><p>Somos un proyecto dedicado a la estética automotriz en Montevideo. Nuestro enfoque combina cuidado, dedicación y una atención cercana para cada cliente.</p><div class="points"><div class="point">Atención personalizada</div><div class="point">Trabajo detallista</div><div class="point">Reservas coordinadas</div><div class="point">Compromiso con tu vehículo</div></div></div><div class="feature reveal"><div class="ico">✧</div><h3>Cuidamos de cada detalle.</h3><p>Queremos que disfrutes tu vehículo en su mejor estado. Contanos qué necesitás y coordinamos la atención adecuada.</p><a class="btn" href="#reservas">Coordinar atención</a></div></div></section>
-<section id="reservas"><div class="wrap booking"><div class="reveal"><div class="eyebrow">RESERVAS ONLINE</div><h2 style="font:800 38px/1.1 Manrope">Solicitá tu turno</h2><p style="color:var(--muted)">Completá tus datos y elegí el servicio. Tu solicitud queda pendiente hasta que nuestro equipo confirme el horario por WhatsApp.</p><p style="color:var(--muted);font-size:13px">📍 Montevideo, Uruguay<br>La disponibilidad se confirma personalmente.</p></div><form class="formbox reveal" id="bookingForm"><div class="fields"><div class="field"><label>Nombre completo *</label><input name="customerName" required maxlength="120" placeholder="Tu nombre"></div><div class="field"><label>Teléfono / WhatsApp *</label><input name="phone" required maxlength="30" placeholder="+598"></div><div class="field"><label>Servicio *</label><select name="serviceSlug" id="serviceSelect" required><option value="lavado-exterior">Lavado exterior · 60 min</option><option value="limpieza-interior">Limpieza interior · 90 min</option><option value="estetica-integral">Estética integral · 180 min</option><option value="asesoramiento">Quiero asesoramiento</option></select></div><div class="field"><label>Fecha preferida *</label><input type="date" name="date" id="dateInput" required></div><div class="field"><label>Horario preferido *</label><select name="time" id="timeSelect" required><option value="">Elegí una fecha primero</option></select></div><div class="field"><label>Vehículo</label><input name="vehicle" placeholder="Marca y modelo"></div><div class="field"><label>Matrícula</label><input name="licensePlate" placeholder="ABC 1234"></div><div class="field full"><label>Comentarios</label><textarea name="notes" rows="3" placeholder="Contanos si hay algo que debamos saber"></textarea></div></div><p class="notice">Al enviar, solicitás un horario provisional. El equipo confirmará la reserva por WhatsApp. No se confirma automáticamente.</p><button class="btn" type="submit" style="width:100%">Enviar solicitud</button><div class="status" id="bookingStatus" role="status"></div></form></div></section>
-<section id="faq"><div class="wrap"><div class="section-head"><div class="eyebrow">PREGUNTAS FRECUENTES</div><h2>Antes de reservar</h2></div><div class="faq"><details><summary>¿La reserva queda confirmada al enviar el formulario?</summary><p>No. La solicitud es provisional. Nuestro equipo revisa la disponibilidad y confirma el turno por WhatsApp.</p></details><details><summary>¿Puedo consultar por un servicio personalizado?</summary><p>Sí. Elegí “Quiero asesoramiento” o dejá tu consulta en los comentarios.</p></details><details><summary>¿Dónde están ubicados?</summary><p>Atendemos en Montevideo, Uruguay. La ubicación y coordinación se confirman al contactar al equipo.</p></details></div></div></section></main>
-<footer><div class="wrap foot"><div><strong style="color:#e8f3ff">X DRIVE DETAIL</strong><br>ESTÉTICA AUTOMOTRIZ · MONTEVIDEO</div><div>Cuidamos de cada detalle. · Una empresa del Grupo X.</div><a href="/admin">Acceso administrativo</a></div></footer>
+</style>
+</head>
+<body>
+<header class="topbar"><div class="container nav">
+<a class="brand" href="#inicio"><img class="brand-logo" src="/xdrive-logo.webp" alt="X DRIVE DETAIL — Estética Automotriz"><div><strong>X DRIVE DETAIL</strong><small>ESTÉTICA AUTOMOTRIZ</small></div></a>
+<button class="menu-toggle" type="button" aria-label="Abrir menú" aria-controls="primary-nav" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="links" id="primary-nav"><a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#nosotros">Nosotros</a><a href="#reservas">Reservas</a><a class="mobile-booking" href="#reservas">Reservar turno ↗</a></nav>
+<a class="btn" href="#reservas">Reservar turno ↗</a>
+</div></header>
+<main>
+<section class="hero" id="inicio"><div class="container"><div class="hero-copy">
+<div class="eyebrow">MONTEVIDEO · URUGUAY</div>
+<h1>Tu auto.<br>Su mejor <span>versión.</span></h1>
+<p>Cuidado automotriz con atención al detalle. De una limpieza impecable a un tratamiento completo, tu vehículo recibe el cuidado que merece.</p>
+<div class="actions"><a class="btn" href="#reservas">Agendar mi atención →</a><a class="btn ghost" href="#servicios">Descubrir servicios</a></div>
+<div class="note"><span class="dot"></span>Atención con agenda previa · Confirmación personalizada</div>
+</div></div></section>
+<section class="services" id="servicios"><div class="container">
+<div class="head"><div><div class="eyebrow">NUESTROS SERVICIOS</div><h2>El cuidado que<br>tu vehículo necesita.</h2></div><p>Elegí el tipo de atención que buscás. Los trabajos y el tiempo se coordinan según el estado y las características de cada vehículo.</p></div>
+<div class="cards">
+<article class="card"><div class="icon">✦</div><small>01 · EXTERIOR</small><h3>Lavado exterior</h3><p>Limpieza de carrocería, ruedas y detalles exteriores para recuperar una apariencia cuidada.</p><a href="#reservas" data-service="lavado-exterior">Solicitar este servicio →</a></article>
+<article class="card"><div class="icon">◈</div><small>02 · INTERIOR</small><h3>Limpieza interior</h3><p>Atención a tapizados, superficies, alfombras y rincones del habitáculo.</p><a href="#reservas" data-service="limpieza-interior">Solicitar este servicio →</a></article>
+<article class="card"><div class="icon">✧</div><small>03 · DETAILING</small><h3>Estética integral</h3><p>Un tratamiento más completo, coordinado a medida según las necesidades de tu vehículo.</p><a href="#reservas" data-service="estetica-integral">Solicitar este servicio →</a></article>
+</div></div></section>
+<section id="nosotros"><div class="container why">
+<div class="why-art" role="img" aria-label="Vehículo en proceso de cuidado automotriz"></div>
+<div><div class="eyebrow">X DRIVE DETAIL</div><h2>Más que limpiar.<br>Es cuidar cada detalle.</h2><p>Trabajamos para que cada visita sea una buena experiencia: atención cercana, trabajo cuidadoso y servicios coordinados según tu vehículo.</p>
+<div class="features"><div class="feature"><b>✓</b>Atención coordinada</div><div class="feature"><b>✓</b>Cuidado en cada detalle</div><div class="feature"><b>✓</b>Servicios según necesidad</div><div class="feature"><b>✓</b>Confirmación por WhatsApp</div></div></div>
+</div></section>
+<section class="booking" id="reservas"><div class="container booking-wrap">
+<div class="booking-copy"><div class="eyebrow">RESERVÁ TU TURNO</div><h2>Tu próximo turno empieza acá.</h2><p>Completá tus datos y contanos qué servicio necesitás. La solicitud queda pendiente hasta que nuestro equipo revise la disponibilidad y confirme por WhatsApp.</p>
+<div class="steps"><div><b>1</b>Elegís el servicio y la fecha.</div><div><b>2</b>Consultás los horarios disponibles.</div><div><b>3</b>Coordinamos y confirmamos por WhatsApp.</div></div>
+</div>
+<form class="form-card" id="bookingForm">
+<h3>Solicitar una reserva</h3><p class="intro">Completá tus datos para consultar la agenda.</p>
+<div class="grid">
+<div class="field"><label for="name">Nombre y apellido *</label><input id="name" name="name" placeholder="Tu nombre" required minlength="2" maxlength="120" autocomplete="name"></div>
+<div class="field"><label for="phone">WhatsApp *</label><input id="phone" name="phone" placeholder="+598 ..." required minlength="7" maxlength="30" autocomplete="tel"></div>
+<div class="field"><label for="service">Servicio *</label><select id="service" name="service" required><option value="">Seleccioná un servicio</option><option value="lavado-exterior">Lavado exterior</option><option value="limpieza-interior">Limpieza interior</option><option value="estetica-integral">Estética integral</option><option value="asesoramiento">Quiero asesoramiento</option></select></div>
+<div class="field"><label for="vehicle">Vehículo *</label><input id="vehicle" name="vehicle" placeholder="Marca y modelo" required minlength="2" maxlength="120"></div>
+<div class="field"><label for="plate">Matrícula</label><input id="plate" name="plate" placeholder="Ej. ABC 1234" maxlength="20"></div>
+<div class="field"><label for="date">Fecha preferida *</label><input id="date" name="date" type="date" required></div>
+<div class="field full"><label for="time">Horarios disponibles *</label><select id="time" name="time" required disabled><option value="">Elegí primero el servicio y la fecha</option></select></div>
+<div class="field full"><label for="notes">Comentarios (opcional)</label><textarea id="notes" name="notes" rows="2" maxlength="1000" placeholder="Contanos si hay algo que debamos saber..."></textarea></div>
+</div>
+<p class="form-note">La solicitud reserva provisoriamente el horario por 15 minutos. El turno queda confirmado únicamente cuando nuestro equipo lo confirma por WhatsApp.</p>
+<button class="btn" id="submitBtn" type="submit">Solicitar turno →</button>
+<div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+<p class="micro">X DRIVE DETAIL · ESTÉTICA AUTOMOTRIZ · UNA EMPRESA DEL GRUPO X</p>
+</form>
+</div></section>
+<section><div class="container"><div class="head"><div><div class="eyebrow">INFORMACIÓN</div><h2>Antes de reservar</h2></div><p>Algunos detalles para que tu experiencia sea sencilla desde el primer contacto.</p></div>
+<div class="faq-list">
+<article class="faq-item"><h3>¿El turno queda confirmado al enviar?</h3><p>No. Primero recibimos la solicitud provisoria y luego confirmamos por WhatsApp.</p></article>
+<article class="faq-item"><h3>¿Los precios son fijos?</h3><p>El presupuesto se coordina según el servicio y las características del vehículo.</p></article>
+<article class="faq-item"><h3>¿Puedo solicitar un servicio especial?</h3><p>Sí. Elegí “Quiero asesoramiento” y contanos qué necesitás.</p></article>
+<article class="faq-item"><h3>¿Dónde estamos?</h3><p>Montevideo, Uruguay. La ubicación se comparte al confirmar el turno.</p></article>
+</div></div></section>
+<section class="cta"><div class="container"><div class="cta-box"><div><h2>Tu vehículo merece ese cuidado.</h2><p>Coordiná tu próxima visita con X DRIVE DETAIL.</p></div><a class="btn" href="#reservas">Reservar turno ↗</a></div></div></section>
+</main>
+<footer><div class="container footer"><div class="foot-brand"><img class="brand-logo" src="/xdrive-logo.webp" alt="X DRIVE DETAIL"><div><b>X DRIVE DETAIL</b><br>ESTÉTICA AUTOMOTRIZ</div></div><div>Montevideo · Uruguay<br>Una empresa del Grupo X</div></div></footer>
 <script>
-const SUPABASE_URL="https://ecuvbefhehflxxnlnltq.supabase.co";
-const SUPABASE_KEY="sb_publishable_pKDeipmkUrM2AXTSqbIg_A_5yBbpR2B";
-const API=SUPABASE_URL+"/functions/v1/booking-api";
-const $=s=>document.querySelector(s);
-const navToggle=$("#navToggle"),navLinks=$("#mobileNavigation");
-function closeMobileNav(){if(!navToggle||!navLinks)return;navToggle.setAttribute("aria-expanded","false");navToggle.setAttribute("aria-label","Abrir menú");navLinks.classList.remove("open")}
-if(navToggle&&navLinks){
-  navToggle.addEventListener("click",()=>{const open=navToggle.getAttribute("aria-expanded")!=="true";navToggle.setAttribute("aria-expanded",String(open));navToggle.setAttribute("aria-label",open?"Cerrar menú":"Abrir menú");navLinks.classList.toggle("open",open)});
-  navLinks.querySelectorAll("a").forEach(link=>link.addEventListener("click",closeMobileNav));
-  document.addEventListener("keydown",event=>{if(event.key==="Escape")closeMobileNav()});
-  document.addEventListener("click",event=>{if(!navToggle.contains(event.target)&&!navLinks.contains(event.target))closeMobileNav()});
+const API_URL="https://ecuvbefhehflxxnlnltq.supabase.co/functions/v1/booking-api";
+const PUBLIC_KEY="sb_publishable_pKDeipmkUrM2AXTSqbIg_A_5yBbpR2B";
+const $=id=>document.getElementById(id);
+const dateInput=$("date"), serviceInput=$("service"), timeInput=$("time"), feedback=$("feedback"), submitBtn=$("submitBtn");
+const today=new Date();const minDate=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);dateInput.min=minDate;
+let availableSlots=[];
+function showFeedback(message,type){feedback.textContent=message;feedback.className="feedback "+type;}
+function resetSlots(message){availableSlots=[];timeInput.innerHTML="";const option=document.createElement("option");option.value="";option.textContent=message;timeInput.appendChild(option);timeInput.disabled=true;}
+async function loadSlots(){
+ const service=serviceInput.value,date=dateInput.value;
+ showFeedback("", "");feedback.style.display="none";
+ if(!service||!date){resetSlots("Elegí primero el servicio y la fecha");return;}
+ resetSlots("Consultando horarios...");
+ timeInput.disabled=true;
+ try{
+  const url=new URL(API_URL);url.searchParams.set("action","availability");url.searchParams.set("date",date);url.searchParams.set("service",service);
+  const response=await fetch(url.toString(),{headers:{apikey:PUBLIC_KEY}});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||"No pudimos consultar la agenda.");
+  availableSlots=data.slots||[];timeInput.innerHTML="";
+  const first=document.createElement("option");first.value="";
+  first.textContent=!data.scheduleConfigured?"La agenda de este día aún no está configurada":availableSlots.length?"Seleccioná un horario disponible":"No hay horarios disponibles en esta fecha";
+  timeInput.appendChild(first);
+  availableSlots.forEach(slot=>{const option=document.createElement("option");option.value=slot.startAt;option.textContent=slot.label+" · "+data.durationMinutes+" min";timeInput.appendChild(option);});
+  timeInput.disabled=availableSlots.length===0;
+  if(!data.scheduleConfigured)showFeedback("Estamos configurando los horarios de atención. Volvé a consultar pronto o contactanos por nuestros canales habituales.","info");
+ }catch(error){resetSlots("No se pudo cargar la agenda");showFeedback(error.message||"Error al consultar disponibilidad.","err");}
 }
-const isoToday=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
-$("#dateInput").min=isoToday;
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
-document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const el=document.querySelector(a.getAttribute("href"));if(el){e.preventDefault();el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}}));
-function apiHeaders(){return {"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json"}}
-async function loadServices(){try{const r=await fetch(SUPABASE_URL+"/rest/v1/services?select=slug,name,duration_minutes,is_active&is_active=eq.true&order=name",{headers:apiHeaders()});if(!r.ok)return;const rows=await r.json();if(!rows.length)return;$("#serviceSelect").innerHTML=rows.map(x=>'<option value="'+String(x.slug).replace(/[^a-z0-9-]/gi,"")+'">'+escapeHtml(x.name)+' · '+Number(x.duration_minutes||60)+' min</option>').join("")}catch(e){}}
-function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-async function loadTimes(){const date=$("#dateInput").value,service=$("#serviceSelect").value,sel=$("#timeSelect");sel.innerHTML='<option value="">Consultando horarios…</option>';if(!date){sel.innerHTML='<option value="">Elegí una fecha primero</option>';return}try{const r=await fetch(API+"?action=availability&date="+encodeURIComponent(date)+"&service="+encodeURIComponent(service));const j=await r.json();const slots=Array.isArray(j)?j:(j.slots||j.availability||[]);if(!r.ok)throw Error(j.error||"No se pudo consultar la disponibilidad");if(!slots.length){sel.innerHTML='<option value="">Sin horarios disponibles para esta fecha</option>';return}sel.innerHTML='<option value="">Seleccioná un horario</option>'+slots.map(s=>{const v=typeof s==="string"?s:(s.startAt||s.start_at||s.time);const label=typeof s==="string"?s:(s.label||s.time||new Date(v).toLocaleTimeString("es-UY",{hour:"2-digit",minute:"2-digit"}));return '<option value="'+escapeHtml(v)+'">'+escapeHtml(label)+'</option>'}).join("")}catch(e){sel.innerHTML='<option value="">Consultar horario por WhatsApp</option>'}}
-$("#dateInput").addEventListener("change",loadTimes);$("#serviceSelect").addEventListener("change",()=>{if($("#dateInput").value)loadTimes()});
-$("#bookingForm").addEventListener("submit",async e=>{e.preventDefault();const form=e.currentTarget,btn=form.querySelector("button"),status=$("#bookingStatus"),d=Object.fromEntries(new FormData(form));const selected=d.time;if(!selected){status.style.display="block";status.textContent="Elegí un horario disponible antes de enviar.";return}btn.disabled=true;btn.textContent="Enviando…";status.style.display="none";try{let startAt=selected.includes("T")?selected:d.date+"T"+selected+":00-03:00";const payload={customerName:d.customerName.trim(),phone:d.phone.trim(),serviceSlug:d.serviceSlug,vehicle:d.vehicle,licensePlate:d.licensePlate,notes:d.notes,startAt};const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const j=await r.json();if(!r.ok)throw Error(j.error||j.message||"No fue posible enviar la solicitud");status.textContent="¡Solicitud recibida! Tu turno queda pendiente de confirmación. Nuestro equipo se comunicará contigo.";form.reset();$("#dateInput").min=isoToday;$("#timeSelect").innerHTML='<option value="">Elegí una fecha primero</option>'}catch(err){status.textContent=err.message+" Si lo preferís, contactanos para coordinar."; }finally{status.style.display="block";btn.disabled=false;btn.textContent="Enviar solicitud"}});
-loadServices();
-</script></body></html>
+serviceInput.addEventListener("change",loadSlots);dateInput.addEventListener("change",loadSlots);
+document.querySelectorAll("[data-service]").forEach(link=>link.addEventListener("click",()=>{serviceInput.value=link.dataset.service;loadSlots();}));
+$("bookingForm").addEventListener("submit",async event=>{
+ event.preventDefault();feedback.style.display="none";
+ const startAt=timeInput.value;if(!startAt){showFeedback("Seleccioná un horario disponible antes de continuar.","err");return;}
+ submitBtn.disabled=true;submitBtn.textContent="Enviando solicitud...";
+ const payload={
+  customerName:$("name").value.trim(),phone:$("phone").value.trim(),serviceSlug:serviceInput.value,
+  vehicle:$("vehicle").value.trim(),licensePlate:$("plate").value.trim(),notes:$("notes").value.trim(),startAt
+ };
+ try{
+  const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json",apikey:PUBLIC_KEY},body:JSON.stringify(payload)});
+  const result=await response.json();
+  if(!response.ok)throw new Error(result.error||"No fue posible solicitar el turno.");
+  const expiry=new Date(result.expiresAt).toLocaleTimeString("es-UY",{hour:"2-digit",minute:"2-digit",timeZone:"America/Montevideo"});
+  showFeedback("¡Solicitud recibida! Tu horario quedó reservado provisoriamente hasta las "+expiry+". Nuestro equipo debe confirmar el turno por WhatsApp. Código: "+result.bookingId,"ok");
+  $("bookingForm").reset();availableSlots=[];resetSlots("Elegí primero el servicio y la fecha");
+ }catch(error){showFeedback(error.message||"No pudimos procesar tu solicitud. Intentá nuevamente.","err");await loadSlots();}
+ finally{submitBtn.disabled=false;submitBtn.textContent="Solicitar turno →";}
+});
+</script>
+<script>
+(()=>{const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(reduced||!("IntersectionObserver" in window))return;
+const nodes=document.querySelectorAll("main section:not(.hero), .card, .faq-item, .why-art, .form-card, .cta-box");
+nodes.forEach(node=>node.classList.add("reveal"));
+const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target);}});},{threshold:.08,rootMargin:"0px 0px -30px 0px"});
+nodes.forEach(node=>observer.observe(node));})();
+</script>
+<script>
+(function(){
+  const button=document.querySelector('.menu-toggle');
+  const menu=document.getElementById('primary-nav');
+  if(!button||!menu)return;
+  const closeMenu=()=>{button.setAttribute('aria-expanded','false');button.setAttribute('aria-label','Abrir menú');menu.classList.remove('is-open');};
+  button.addEventListener('click',()=>{
+    const opening=button.getAttribute('aria-expanded')!=='true';
+    button.setAttribute('aria-expanded',String(opening));
+    button.setAttribute('aria-label',opening?'Cerrar menú':'Abrir menú');
+    menu.classList.toggle('is-open',opening);
+  });
+  menu.addEventListener('click',event=>{if(event.target.closest('a'))closeMenu();});
+  document.addEventListener('click',event=>{if(!event.target.closest('.nav'))closeMenu();});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu();});
+  window.addEventListener('resize',()=>{if(window.innerWidth>850)closeMenu();});
+})();
+</script>
+</body></html>
