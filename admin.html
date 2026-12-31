@@ -132,7 +132,7 @@ function renderBookings(){
  });
 }
 async function loadBookings(){const data=await authFetch(ADMIN_API+"?action=dashboard");bookings=data.bookings||[];const today=new Date().toLocaleDateString("en-CA",{timeZone:"America/Montevideo"});$("statPending").textContent=bookings.filter(b=>b.status==="pending").length;$("statConfirmed").textContent=bookings.filter(b=>b.status==="confirmed").length;$("statToday").textContent=bookings.filter(b=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Montevideo"}).format(new Date(b.start_at))===today).length;$("statTotal").textContent=bookings.length;renderBookings();}
-async function updateStatus(id,status){if(status==="declined"&&!confirm("¿Rechazar esta solicitud?"))return;try{await authFetch(ADMIN_API,{method:"POST",body:JSON.stringify({action:"update_status",bookingId:id,status})});await loadBookings();alertBox("appAlert","Estado de la reserva actualizado.","info");}catch(e){alertBox("appAlert",e.message);}}
+async function updateStatus(id,status){if(status==="declined"&&!confirm("Rechazar esta solicitud?"))return;try{await authFetch(ADMIN_API,{method:"POST",body:JSON.stringify({action:"update_status",bookingId:id,status})});await loadBookings();alertBox("appAlert","Estado de la reserva actualizado.","info");}catch(e){alertBox("appAlert",e.message);}}
 function renderHours(){
  const rows=$("hoursRows");rows.innerHTML="";
  weekdays.forEach((day,index)=>{
