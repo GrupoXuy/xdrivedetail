@@ -104,8 +104,8 @@ section[id]{scroll-margin-top:88px}
 <header class="topbar"><div class="container nav">
 <a class="brand" href="#inicio"><img class="brand-logo" src="/xdrive-logo.webp" alt="X DRIVE DETAIL — Estética Automotriz"><div><strong>X DRIVE DETAIL</strong><small>ESTÉTICA AUTOMOTRIZ</small></div></a>
 <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-controls="primary-nav" aria-expanded="false"><span></span><span></span><span></span></button>
-<nav class="links" id="primary-nav"><a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#nosotros">Nosotros</a><a href="#reservas">Reservas</a><a class="mobile-booking" href="#reservas">Reservar turno ↗</a></nav>
-<a class="btn" href="#reservas">Reservar turno ↗</a>
+<nav class="links" id="primary-nav"><a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#nosotros">Nosotros</a><a href="#reservas">Reservas</a><a href="/cliente">Mi vehículo</a><a class="mobile-booking" href="#reservas">Reservar turno ↗</a></nav>
+<a class="btn" href="/cliente">Mi vehículo ↗</a><a class="btn" href="#reservas">Reservar turno ↗</a>
 </div></header>
 <main>
 <section class="hero" id="inicio"><div class="container"><div class="hero-copy">
@@ -135,6 +135,7 @@ section[id]{scroll-margin-top:88px}
 <h3>Solicitar una reserva</h3><p class="intro">Completá tus datos para consultar la agenda.</p>
 <div class="grid">
 <div class="field"><label for="name">Nombre y apellido *</label><input id="name" name="name" placeholder="Tu nombre" required minlength="2" maxlength="120" autocomplete="name"></div>
+<div class="field"><label for="email">Correo electrónico *</label><input id="email" name="email" type="email" placeholder="tu@email.com" required maxlength="254" autocomplete="email"></div>
 <div class="field"><label for="phone">WhatsApp *</label><input id="phone" name="phone" placeholder="+598 ..." required minlength="7" maxlength="30" autocomplete="tel"></div>
 <div class="field"><label for="service">Servicio *</label><select id="service" name="service" required><option value="">Seleccioná un servicio</option><option value="lavado-exterior">Lavado exterior</option><option value="limpieza-interior">Limpieza interior</option><option value="estetica-integral">Estética integral</option><option value="asesoramiento">Quiero asesoramiento</option></select></div>
 <div class="field"><label for="vehicle">Vehículo *</label><input id="vehicle" name="vehicle" placeholder="Marca y modelo" required minlength="2" maxlength="120"></div>
@@ -195,7 +196,7 @@ $("bookingForm").addEventListener("submit",async event=>{
  const startAt=timeInput.value;if(!startAt){showFeedback("Seleccioná un horario disponible antes de continuar.","err");return;}
  submitBtn.disabled=true;submitBtn.textContent="Enviando solicitud...";
  const payload={
-  customerName:$("name").value.trim(),phone:$("phone").value.trim(),serviceSlug:serviceInput.value,
+  customerName:$("name").value.trim(),email:$("email").value.trim().toLowerCase(),phone:$("phone").value.trim(),serviceSlug:serviceInput.value,
   vehicle:$("vehicle").value.trim(),licensePlate:$("plate").value.trim(),notes:$("notes").value.trim(),startAt
  };
  try{
