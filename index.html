@@ -98,6 +98,17 @@ section[id]{scroll-margin-top:88px}
   .features{grid-template-columns:1fr}
 }
 
+
+.footer-contact{display:flex;flex-direction:column;align-items:flex-end;gap:9px;text-align:right}
+.footer-socials{display:flex;align-items:center;justify-content:flex-end;gap:16px;flex-wrap:wrap}
+.footer-socials a{color:var(--blue2);font-size:12px;font-weight:700;transition:color .2s ease}
+.footer-socials a:hover{color:#fff}
+.whatsapp-float{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:100;display:inline-flex;align-items:center;gap:9px;padding:13px 18px;border:1px solid #7aef9d;background:#20c765;color:#062311;border-radius:999px;font-size:13px;font-weight:800;box-shadow:0 10px 30px #0007;transition:transform .2s ease,box-shadow .2s ease}
+.whatsapp-float span{font-size:19px;line-height:1}
+.whatsapp-float:hover{transform:translateY(-3px);box-shadow:0 14px 34px #0009}
+@media(max-width:600px){.footer-contact{width:100%;align-items:flex-start;text-align:left}.footer-socials{justify-content:flex-start;gap:12px}.whatsapp-float{right:14px;bottom:max(14px,env(safe-area-inset-bottom));padding:12px 16px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.whatsapp-float{transition:none}}
+
 </style>
 </head>
 <body>
@@ -159,7 +170,8 @@ section[id]{scroll-margin-top:88px}
 </div></div></section>
 <section class="cta"><div class="container"><div class="cta-box"><div><h2>Tu vehículo merece ese cuidado.</h2><p>Coordiná tu próxima visita con X DRIVE DETAIL.</p></div><a class="btn" href="#reservas">Reservar turno ↗</a></div></div></section>
 </main>
-<footer><div class="container footer"><div class="foot-brand"><img class="brand-logo" src="/xdrive-logo.webp" alt="X DRIVE DETAIL"><div><b>X DRIVE DETAIL</b><br>ESTÉTICA AUTOMOTRIZ</div></div><div><a href="https://www.google.com/maps/search/?api=1&query=Maestra%20Juana%20Manso%20N%C2%BA%205517%2C%20Flor%20de%20Maro%C3%B1as%2C%20Montevideo%2C%20Uruguay" target="_blank" rel="noopener noreferrer">Maestra Juana Manso Nº 5517, Flor de Maroñas, Montevideo, Uruguay</a><br>Una empresa del Grupo X</div></div></footer>
+<footer><div class="container footer"><div class="foot-brand"><img class="brand-logo" src="/xdrive-logo.webp" alt="X DRIVE DETAIL"><div><b>X DRIVE DETAIL</b><br>ESTÉTICA AUTOMOTRIZ</div></div><div class="footer-contact"><div class="footer-socials"><a href="https://www.instagram.com/xdrivedetail/" target="_blank" rel="noopener noreferrer" aria-label="Instagram X DRIVE DETAIL">@xdrivedetail ↗</a><a href="https://wa.me/598095972166?text=Hola%2C%20quisiera%20consultar%20por%20un%20servicio%20de%20X%20DRIVE%20DETAIL." target="_blank" rel="noopener noreferrer" aria-label="Contactar X DRIVE DETAIL por WhatsApp">WhatsApp · +598 095 972 166 ↗</a></div><div><a href="https://www.google.com/maps/search/?api=1&query=Maestra%20Juana%20Manso%20N%C2%BA%205517%2C%20Flor%20de%20Maro%C3%B1as%2C%20Montevideo%2C%20Uruguay" target="_blank" rel="noopener noreferrer">Maestra Juana Manso Nº 5517, Flor de Maroñas, Montevideo, Uruguay</a><br>Una empresa del Grupo X</div></div></div></footer>
+<a class="whatsapp-float" href="https://wa.me/598095972166?text=Hola%2C%20quisiera%20consultar%20por%20un%20servicio%20de%20X%20DRIVE%20DETAIL." target="_blank" rel="noopener noreferrer" aria-label="Abrir conversación con X DRIVE DETAIL por WhatsApp"><span aria-hidden="true">☏</span> Consultar por WhatsApp</a>
 <script>
 const API_URL="https://ecuvbefhehflxxnlnltq.supabase.co/functions/v1/booking-api";
 const PUBLIC_KEY="sb_publishable_pKDeipmkUrM2AXTSqbIg_A_5yBbpR2B";
