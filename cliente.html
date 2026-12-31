@@ -61,7 +61,7 @@ function renderCustomerServices(){
  availableServices.forEach(service=>{const option=document.createElement("option");option.value=service.slug;option.textContent=service.name_es+" · "+service.duration_minutes+" min";option.selected=service.slug===previous;select.append(option);});
  $("customerBookingSubmit").disabled=!availableServices.length;
 }
-function resetCustomerSlots(message){availableSlots=[];const select=$("customerBookingTime");select.innerHTML="";const option=document.createElement("option");option.value="";option.textContent=message;select.append(option);select.disabled=true;}
+function resetCustomerSlots(message){availableSlots=[];const select=$("customerBookingTime");select.innerHTML="";const option=document.createElement("option");option.value="";option.textContent=message;select.append(option);select.disabled=true;$("customerBookingSubmit").disabled=true;}
 async function loadCustomerSlots(){
  const service=$("customerService").value,dateValue=$("customerBookingDate").value;
  resetCustomerSlots("Consultando horários...");
@@ -75,6 +75,7 @@ async function loadCustomerSlots(){
   const first=document.createElement("option");first.value="";first.textContent=!data.scheduleConfigured?"La agenda de esta fecha aún no está configurada":availableSlots.length?"Seleccioná un horario disponible":"No hay horarios disponibles para esta fecha";select.append(first);
   availableSlots.forEach(slot=>{const option=document.createElement("option");option.value=slot.startAt;option.textContent=slot.label+" · "+data.durationMinutes+" min";select.append(option);});
   select.disabled=!availableSlots.length;
+  $("customerBookingSubmit").disabled=true;
   if(!data.scheduleConfigured)bookingMessage("La agenda de esta fecha aún no está configurada. Probá con otro día o contactanos por WhatsApp.","error");
   else if(!availableSlots.length)bookingMessage("No encontramos horarios libres para esa fecha. Elegí otro día.","info");
   else $("customerBookingMessage").classList.add("hidden");
@@ -83,6 +84,7 @@ async function loadCustomerSlots(){
 $("customerService").addEventListener("change",loadCustomerSlots);
 $("customerBookingDate").min=localToday();
 $("customerBookingDate").addEventListener("change",loadCustomerSlots);
+$("customerBookingTime").addEventListener("change",()=>{$("customerBookingSubmit").disabled=!$("customerBookingTime").value;});
 $("customerBookingForm").addEventListener("submit",async event=>{
  event.preventDefault();const serviceSlug=$("customerService").value,startAt=$("customerBookingTime").value,notes=$("customerBookingNotes").value.trim();
  if(!serviceSlug||!startAt){bookingMessage("Elegí un servicio y un horario disponible antes de continuar.","error");return;}
@@ -96,8 +98,8 @@ $("customerBookingForm").addEventListener("submit",async event=>{
   await loadCustomerSlots();
   const expiry=data.expiresAt?new Date(data.expiresAt).toLocaleTimeString("es-UY",{hour:"2-digit",minute:"2-digit",timeZone:"America/Montevideo"}):null;
   bookingMessage("Solicitud enviada!"+(expiry?" Tu horario quedó reservado provisoriamente hasta las "+expiry+". ":" ")+"Nuestro equipo debe confirmar el turno por WhatsApp. Código: "+(data.bookingId||"registrado"),"success");
- }catch(error){bookingMessage(error.message||"No pudimos procesar tu solicitud. Intentá nuevamente.","error");await loadCustomerSlots();}
- finally{btn.disabled=!availableServices.length;btn.textContent="Solicitar turno";}
+ }catch(error){await loadCustomerSlots();bookingMessage(error.message||"No pudimos procesar tu solicitud. Intentá nuevamente.","error");}
+ finally{btn.disabled=!$("customerBookingTime").value;btn.textContent="Solicitar turno";}
 });
 
 async function load(){const ur=await fetch(BASE+"/auth/v1/user",{headers:{apikey:KEY,Authorization:"Bearer "+session.access_token}});const user=await ur.json().catch(()=>({}));if(!ur.ok)throw Error("La sesión expiró. Ingresá nuevamente.");currentUser=user;const p=user.user_metadata||{};if(!p.profile_completed){$("authPanel").classList.add("hidden");$("dashboard").classList.add("hidden");$("profilePanel").classList.remove("hidden");$("firstName").value=p.first_name||"";$("lastName").value=p.last_name||"";$("birthDate").value=p.birth_date||"";$("whatsapp").value=p.whatsapp||"";$("vehicleMake").value=p.vehicle_make||"";$("vehicleModel").value=p.vehicle_model||"";$("vehicleYear").value=p.vehicle_year||"";$("licensePlate").value=p.license_plate||"";$("instagram").value=p.instagram||"";return}const r=await fetch(API,{headers:{apikey:KEY,Authorization:"Bearer "+session.access_token}});const d=await r.json();if(!r.ok)throw Error(d.error||"No se pudo cargar tu panel.");$("authPanel").classList.add("hidden");$("profilePanel").classList.add("hidden");$("dashboard").classList.remove("hidden");$("signedEmail").textContent=d.email;availableServices=d.services||[];renderCustomerServices();render(d.bookings||[])}
