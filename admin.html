@@ -122,6 +122,16 @@ function renderBookings(){
   [[ "Fecha y hora",fmtDate(b.start_at) ],["Contacto",b.phone],["Vehículo",b.vehicle+(b.license_plate?" · "+b.license_plate:"")]].forEach(([label,value])=>{const item=document.createElement("div");const small=document.createElement("span");small.textContent=label;const val=document.createElement("b");val.textContent=value;item.append(small,val);meta.append(item);});card.append(meta);
   if(b.notes){const notes=document.createElement("div");notes.className="booking-notes";notes.textContent="Comentario: "+b.notes;card.append(notes);}
   if(b.status==="pending"&&b.expires_at){const exp=document.createElement("div");exp.className="booking-notes";exp.textContent="Reserva provisoria hasta: "+fmtDate(b.expires_at);card.append(exp);}
+  if(b.status==="confirmed"){
+   const progress=document.createElement("div");progress.style.cssText="display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px;padding:13px;border:1px solid #35baf433;border-radius:12px;background:#09131c";
+   const label=document.createElement("label");label.textContent="Andamento do veículo";label.style.cssText="font-size:11px;color:#9cabb8;font-weight:700";
+   const stage=document.createElement("select");stage.style.cssText="background:#111e29;color:white;border:1px solid #ffffff25;border-radius:8px;padding:10px";
+   [["not_started","Aguardando início"],["vehicle_received","Veículo recebido"],["preparation","Em preparação"],["cleaning","Limpeza e detalhamento"],["finishing","Acabamento"],["quality_check","Inspeção final"],["ready","Pronto para retirada"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;o.selected=(b.service_stage||"not_started")===v;stage.append(o)});
+   const note=document.createElement("input");note.placeholder="Observação para o cliente (opcional)";note.maxLength=500;note.value=b.service_stage_note||"";note.style.cssText="background:#111e29;color:white;border:1px solid #ffffff25;border-radius:8px;padding:10px";
+   const eta=document.createElement("input");eta.type="datetime-local";eta.value=b.expected_completion_at?new Date(new Date(b.expected_completion_at).getTime()-new Date(b.expected_completion_at).getTimezoneOffset()*60000).toISOString().slice(0,16):"";eta.style.cssText="background:#111e29;color:white;border:1px solid #ffffff25;border-radius:8px;padding:10px";
+   const saveProgress=document.createElement("button");saveProgress.className="btn";saveProgress.textContent="Atualizar andamento";saveProgress.addEventListener("click",async()=>{try{await authFetch(ADMIN_API,{method:"POST",body:JSON.stringify({action:"update_progress",bookingId:b.id,serviceStage:stage.value,serviceStageNote:note.value,expectedCompletionAt:eta.value?new Date(eta.value).toISOString():null})});await loadBookings();alertBox("appAlert","Andamento do veículo atualizado.", "info")}catch(e){alertBox("appAlert",e.message)}});
+   progress.append(label,stage,note,eta,saveProgress);card.append(progress);
+  }
   const actions=document.createElement("div");actions.className="booking-actions";
   if(b.status==="pending"){
    const confirm=document.createElement("button");confirm.className="btn success";confirm.textContent="Confirmar";confirm.addEventListener("click",()=>updateStatus(b.id,"confirmed"));actions.append(confirm);
